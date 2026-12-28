@@ -1,6 +1,6 @@
 {
   "name": "ngx-calendar-kit",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Composable, signal-based event scheduler for Angular: day, week, month, agenda and timeline views with drag & drop, recurrence and SCSS theming.",
   "keywords": [
     "angular",
