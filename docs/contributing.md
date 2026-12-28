@@ -10,7 +10,7 @@
 │   ├── src/styles/                   # SCSS tokens, themes and per-view styles
 │   └── views/*, context/, module/    # secondary entry points
 ├── src/                              # demo app
-└── docs/images/                      # screenshots used in this README
+└── docs/images/                      # screenshots used in the docs
 ```
 
 | Task | Command |
@@ -22,4 +22,6 @@
 
 A one-off `ng build` wipes `dist/` and breaks a running `ng serve`. Use `--watch`, or restart the dev server after a build.
 
-**Publishing:** run `npx ng build ngx-calendar-kit`, then `cd dist/ngx-calendar-kit`, `npm pack --dry-run`, `npm login` and `npm publish --access public`.
+**Publishing:** raise `version` in `projects/ngx-calendar-kit/package.json`, run `npx ng build ngx-calendar-kit`, then `npm login` and `npm publish ./dist/ngx-calendar-kit --access public`. npm asks for two-factor confirmation. A version number can only be used once.
+
+**Source and issues:** [GitHub repository](https://github.com/siva-geddada/ng-fullCalender) · [Report an issue](https://github.com/siva-geddada/ng-fullCalender/issues)

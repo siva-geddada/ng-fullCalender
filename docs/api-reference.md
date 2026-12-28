@@ -16,7 +16,7 @@
 | `autoHeight` | `boolean \| AutoHeightOptions` | `false` |
 | `headerToolbar` | `false \| { left, center, right }` | `{ left: 'prev,next today', center: 'title', right: 'month,week,day' }` |
 | `theme` | `'light' \| 'dark' \| 'auto'` | `'light'` |
-| `ariaLabel` | `string` | `'Scheduler'` |
+| `ariaLabel` | `string` | `'Calendar'` |
 | **Time & locale** | | |
 | `locale` | `string` | browser |
 | `timeFormat` | `{ format: '12h' \| '24h' \| 'auto' }` | `auto` |
@@ -55,7 +55,7 @@
 | `timelineSnapDuration` | minutes | `timelineSlotDuration` |
 | `timelineSlotWidth` | px | `112` |
 | `timelineMinTime` / `timelineMaxTime` | `'HH:mm'` | `slotMinTime` / `slotMaxTime` |
-| `resourceAreaWidth` | px | `200` |
+| `resourceAreaWidth` | px (`number` or `string`) | `200` |
 | `resourceRowHeight` | px | `48` |
 | `resourceAreaHeaderContent` | `string` | `'Resources'` |
 | **Text** | | |
@@ -88,15 +88,26 @@
 
 Reach them with a template reference (`#s="ngxCalendar"`, or `#s` on the element) or `viewChild(NgxCalendar)`:
 
-| Method | |
-| --- | --- |
-| `addEvent(event)`, `updateEvent(event)`, `removeEvent(id)` | Change the working copy and emit `eventAdd` / `eventChange` / `eventRemove` |
-| `getEvents()`, `getEventById(id)` | Read the working copy |
-| `getResources()`, `getResourceById(id)` | |
-| `changeView(view)`, `getView()` | |
-| `gotoDate(date \| 'YYYY-MM-DD')`, `getDate()`, `getDateRange()` | |
-| `next()`, `prev()`, `today()` | |
-| `select(start, end)`, `unselect()`, `clearSelection()` | |
+| Method | Returns | What it does |
+| --- | --- | --- |
+| `addEvent(event)` | `void` | Adds an event and emits `eventAdd` |
+| `updateEvent(event)` | `void` | Replaces the event with the same `id` and emits `eventChange`. Pass the whole event, not only the changed fields |
+| `removeEvent(id)` | `void` | Removes the event (the whole series if it repeats) and emits `eventRemove` |
+| `getEvents()` | `SchedulerEvent[]` | The working copy, including drags and resizes |
+| `getEventById(id)` | `SchedulerEvent \| undefined` | One event from the working copy |
+| `getResources()` | `SchedulerResource[]` | All resources |
+| `getResourceById(id)` | `SchedulerResource \| undefined` | One resource |
+| `changeView(view)` | `void` | Switches view. Does nothing if the view isn't registered |
+| `getView()` | `SchedulerViewType` | The view on screen |
+| `gotoDate(date)` | `void` | Goes to a `Date` or date string, kept within `minDate` and `maxDate` |
+| `getDate()` | `Date` | The current date |
+| `getDateRange()` | `DateRange` | The visible `{ start, end }`; `end` is exclusive |
+| `next()`, `prev()`, `today()` | `void` | Navigate, like the toolbar buttons |
+| `select(start, end)` | `void` | Selects a range and emits `dateSelect`. It is all-day when both ends are midnight |
+| `unselect()` | `void` | Clears the selection and emits `dateUnselect` |
+| `clearSelection()` | `void` | Same as `unselect()`, and also closes any open popover |
+
+`updateEvent()` and `removeEvent()` do nothing if no event has that `id`.
 
 ### Toolbar
 
@@ -105,3 +116,34 @@ Reach them with a template reference (`#s="ngxCalendar"`, or `#s` on the element
 ```ts
 headerToolbar = { left: 'prev,next today', center: 'title', right: 'month,week,day,year,agenda,timelineWeek' };
 ```
+
+### Import paths
+
+| Path | Contains |
+| --- | --- |
+| `ngx-calendar-kit` | All components, views, types and helper functions |
+| `ngx-calendar-kit/views/all` | `provideSchedulerViews()` |
+| `ngx-calendar-kit/views/month`, `week`, `day`, `year`, `agenda`, `timeline` | The provider and view definitions for one view type |
+| `ngx-calendar-kit/context` | `injectSchedulerContext()`, `provideSchedulerView()` and the parts for custom views |
+| `ngx-calendar-kit/module` | `SchedulerKitModule` for NgModule apps |
+| `ngx-calendar-kit/styles` | The Sass `theme()` mixin and tokens |
+
+### Components and directives
+
+`CALENDAR_IMPORTS` includes everything in this table except the last two rows.
+
+| Selector | Class | Purpose |
+| --- | --- | --- |
+| `<ngx-calendar>` | `NgxCalendar` | The calendar |
+| `<ngx-calendar-toolbar>` | `NgxCalendarToolbar` | The toolbar. `switcher` is `'select'` (default) or `'buttons'` |
+| `<ngx-calendar-body>` | `NgxCalendarBody` | The active view |
+| `ng-template[ngxCalendarEvent]` | `NgxCalendarEventTemplate` | Custom event content |
+| `ng-template[ngxCalendarDayHeader]` | `NgxCalendarDayHeaderTemplate` | Custom day headers |
+| `ng-template[ngxCalendarAgendaDateHeader]` | `NgxCalendarAgendaDateHeaderTemplate` | Custom agenda date headers |
+| `<ngx-calendar-event-content>` | `NgxCalendarEventContent` | Default event content, for custom views. Inputs: `occ`, `compact`, `showTime` |
+| `[ngxCalendarEventPopover]` | `NgxCalendarEventPopoverTrigger` | Adds the event popover to an element in a custom view |
+
+### More
+
+- [Helper functions](helpers.md) for dates, recurrence and layout
+- [Context API](customization.md#context) for custom toolbars and views

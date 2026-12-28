@@ -1,12 +1,14 @@
 # Installation
 
-**Renaming from the earlier API:** package imports change from `ng-fullcalender` to `ngx-calendar-kit`; `<sch-scheduler>` becomes `<ngx-calendar>`; the `sch-` component selectors and `schEvent`-style directives become `ngx-calendar-` and `ngxCalendarEvent` respectively. `SchScheduler` becomes `NgxCalendar`, `SCHEDULER_IMPORTS` becomes `CALENDAR_IMPORTS`, and CSS `--sch-*` tokens become `--ngx-calendar-*`. The `SchedulerEvent` and other scheduling data types retain their names. These are breaking changes for existing consumers.
+Requires **Angular 22 or later**.
 
-### From npm (after the package is published)
+### From npm
 
 ```bash
 npm install ngx-calendar-kit
 ```
+
+Package page: [npmjs.com/package/ngx-calendar-kit](https://www.npmjs.com/package/ngx-calendar-kit)
 
 ### From this Git repository
 
@@ -22,3 +24,7 @@ cd /path/to/your-angular-app
 npm install /path/to/ng-fullCalender/dist/ngx-calendar-kit
 # or: cd dist/ngx-calendar-kit && npm pack, then npm install the generated .tgz
 ```
+
+### Upgrading from `ng-fullcalender`
+
+Package imports change from `ng-fullcalender` to `ngx-calendar-kit`; `<sch-scheduler>` becomes `<ngx-calendar>`; the `sch-` component selectors and `schEvent`-style directives become `ngx-calendar-` and `ngxCalendarEvent` respectively. `SchScheduler` becomes `NgxCalendar`, `SCHEDULER_IMPORTS` becomes `CALENDAR_IMPORTS`, and CSS `--sch-*` tokens become `--ngx-calendar-*`. The `SchedulerEvent` and other scheduling data types retain their names. These are breaking changes for existing consumers.

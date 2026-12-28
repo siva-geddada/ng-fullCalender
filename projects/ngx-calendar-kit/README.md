@@ -2,33 +2,59 @@
 
 An event scheduler (calendar) for **Angular 22+**, built with signals and styled with SCSS. It has month, week, day, year and agenda views, plus timelines at day, week, month and year scale. Every view shares the same event model, popovers, selection, and drag & resize behavior.
 
-📖 **Documentation:** https://builds.siva-geddada.in/projects/ng-fullcalender/docs/
+[Documentation](https://builds.siva-geddada.in/projects/ng-fullcalender/docs/) · [npm package](https://www.npmjs.com/package/ngx-calendar-kit) · [GitHub repository](https://github.com/siva-geddada/ng-fullCalender) · [Report an issue](https://github.com/siva-geddada/ng-fullCalender/issues)
 
+![Month view](https://raw.githubusercontent.com/siva-geddada/ng-fullCalender/main/docs/images/month.png)
 
+| Event details | "+N more" list |
+| --- | --- |
+| ![Event popover](https://raw.githubusercontent.com/siva-geddada/ng-fullCalender/main/docs/images/event-popover.png) | ![More popover](https://raw.githubusercontent.com/siva-geddada/ng-fullCalender/main/docs/images/more-popover.png) |
 
 ---
 
 ## Contents
 
-1. [Features](#features)
-2. [Installation](#installation)
-3. [Quick start](#quick-start)
-4. [Height & layout](#height--layout)
-5. [Events, resources and recurrence](#events-resources-and-recurrence)
-6. [Views](#views)
-7. [Handling user actions](#handling-user-actions)
-8. [Popovers](#popovers)
-9. [API reference](#api-reference)
-10. [Customizing the layout and templates](#customizing-the-layout-and-templates)
-11. [Theming](#theming)
-12. [Localization](#localization)
-13. [NgModule apps](#ngmodule-apps)
-14. [Accessibility](#accessibility)
-15. [Not supported yet](#not-supported-yet)
-16. [Working on this repository](#working-on-this-repository)
-17. [License](#license)
+1. [What you can build](#what-you-can-build)
+2. [Features](#features)
+3. [Installation](#installation)
+4. [Quick start](#quick-start)
+5. [Height & layout](#height--layout)
+6. [Events, resources and recurrence](#events-resources-and-recurrence)
+7. [Views](#views)
+8. [Handling user actions](#handling-user-actions)
+9. [Popovers](#popovers)
+10. [API reference](#api-reference)
+11. [Helper functions](#helper-functions)
+12. [Customizing the layout and templates](#customizing-the-layout-and-templates)
+13. [Theming](#theming)
+14. [Localization](#localization)
+15. [NgModule apps](#ngmodule-apps)
+16. [Accessibility](#accessibility)
+17. [Not supported yet](#not-supported-yet)
+18. [Working on this repository](#working-on-this-repository)
+19. [License](#license)
 
 ---
+
+## What you can build
+
+| You want to | Use |
+| --- | --- |
+| Show a month, week, day, year or agenda calendar | `view` and `provideSchedulerViews()` |
+| Plan people, rooms or machines in rows | A `timeline*` view with `resources` |
+| Let users move and resize events | `[editable]="true"` with `(eventDrop)` and `(eventResizeStop)` |
+| Undo a change your server rejects | `revert()` on the drop and resize payloads |
+| Create an event from a dragged range | `(dateSelect)` and `addEvent()` |
+| Repeat events, skip dates or add extra ones | `rrule`, `exdate` and `rdate` |
+| Block some drops or selections | `eventAllow`, `selectAllow`, `minDate` and `maxDate` |
+| Load only the events on screen | `(datesChange)`, which reports the visible range |
+| Show event details on hover, focus or click | `[eventPopover]="true"` |
+| Shade working hours or hide weekends | `businessHours` and `daysOfWeek` |
+| Control the calendar from your own buttons | `next()`, `prev()`, `today()`, `gotoDate()` and `changeView()` |
+| Design your own event, header, toolbar or view | Templates, `injectSchedulerContext()` and `provideSchedulerView()` |
+| Match your brand or support dark mode | CSS variables, the SCSS `theme()` mixin and `theme` |
+| Translate the interface | `locale`, `timeFormat`, `firstDayOfWeek` and `text` |
+| Work with dates and repeating events in your own code | The exported helper functions |
 
 ## Features
 
@@ -63,11 +89,13 @@ An event scheduler (calendar) for **Angular 22+**, built with signals and styled
 
 ## Installation
 
-### From npm (after the package is published)
+### From npm
 
 ```bash
 npm install ngx-calendar-kit
 ```
+
+Requires Angular 22 or later.
 
 ### From this Git repository
 
@@ -219,6 +247,10 @@ Payloads describe an occurrence of a series as an `ExpandedEvent` (`id`, `origin
 
 The `views` input picks which registered views are available, in which order. It defaults to `['month','week','day','year','agenda']`. The toolbar's view dropdown comes from `headerToolbar`.
 
+| | |
+| --- | --- |
+| ![Week](https://raw.githubusercontent.com/siva-geddada/ng-fullCalender/main/docs/images/week.png) | ![Year](https://raw.githubusercontent.com/siva-geddada/ng-fullCalender/main/docs/images/year.png) |
+| ![Timeline week](https://raw.githubusercontent.com/siva-geddada/ng-fullCalender/main/docs/images/timeline.png) | ![Agenda](https://raw.githubusercontent.com/siva-geddada/ng-fullCalender/main/docs/images/agenda.png) |
 
 ## Handling user actions
 
@@ -293,7 +325,7 @@ async onDrop(d: EventDropPayload) {
 | `autoHeight` | `boolean \| AutoHeightOptions` | `false` |
 | `headerToolbar` | `false \| { left, center, right }` | `{ left: 'prev,next today', center: 'title', right: 'month,week,day' }` |
 | `theme` | `'light' \| 'dark' \| 'auto'` | `'light'` |
-| `ariaLabel` | `string` | `'Scheduler'` |
+| `ariaLabel` | `string` | `'Calendar'` |
 | **Time & locale** | | |
 | `locale` | `string` | browser |
 | `timeFormat` | `{ format: '12h' \| '24h' \| 'auto' }` | `auto` |
@@ -332,7 +364,7 @@ async onDrop(d: EventDropPayload) {
 | `timelineSnapDuration` | minutes | `timelineSlotDuration` |
 | `timelineSlotWidth` | px | `112` |
 | `timelineMinTime` / `timelineMaxTime` | `'HH:mm'` | `slotMinTime` / `slotMaxTime` |
-| `resourceAreaWidth` | px | `200` |
+| `resourceAreaWidth` | px (`number` or `string`) | `200` |
 | `resourceRowHeight` | px | `48` |
 | `resourceAreaHeaderContent` | `string` | `'Resources'` |
 | **Text** | | |
@@ -365,15 +397,26 @@ async onDrop(d: EventDropPayload) {
 
 Reach them with a template reference (`#s="ngxCalendar"`, or `#s` on the element) or `viewChild(NgxCalendar)`:
 
-| Method | |
-| --- | --- |
-| `addEvent(event)`, `updateEvent(event)`, `removeEvent(id)` | Change the working copy and emit `eventAdd` / `eventChange` / `eventRemove` |
-| `getEvents()`, `getEventById(id)` | Read the working copy |
-| `getResources()`, `getResourceById(id)` | |
-| `changeView(view)`, `getView()` | |
-| `gotoDate(date \| 'YYYY-MM-DD')`, `getDate()`, `getDateRange()` | |
-| `next()`, `prev()`, `today()` | |
-| `select(start, end)`, `unselect()`, `clearSelection()` | |
+| Method | Returns | What it does |
+| --- | --- | --- |
+| `addEvent(event)` | `void` | Adds an event and emits `eventAdd` |
+| `updateEvent(event)` | `void` | Replaces the event with the same `id` and emits `eventChange`. Pass the whole event, not only the changed fields |
+| `removeEvent(id)` | `void` | Removes the event (the whole series if it repeats) and emits `eventRemove` |
+| `getEvents()` | `SchedulerEvent[]` | The working copy, including drags and resizes |
+| `getEventById(id)` | `SchedulerEvent \| undefined` | One event from the working copy |
+| `getResources()` | `SchedulerResource[]` | All resources |
+| `getResourceById(id)` | `SchedulerResource \| undefined` | One resource |
+| `changeView(view)` | `void` | Switches view. Does nothing if the view isn't registered |
+| `getView()` | `SchedulerViewType` | The view on screen |
+| `gotoDate(date)` | `void` | Goes to a `Date` or date string, kept within `minDate` and `maxDate` |
+| `getDate()` | `Date` | The current date |
+| `getDateRange()` | `DateRange` | The visible `{ start, end }`; `end` is exclusive |
+| `next()`, `prev()`, `today()` | `void` | Navigate, like the toolbar buttons |
+| `select(start, end)` | `void` | Selects a range and emits `dateSelect`. It is all-day when both ends are midnight |
+| `unselect()` | `void` | Clears the selection and emits `dateUnselect` |
+| `clearSelection()` | `void` | Same as `unselect()`, and also closes any open popover |
+
+`updateEvent()` and `removeEvent()` do nothing if no event has that `id`.
 
 ### Toolbar
 
@@ -382,6 +425,87 @@ Reach them with a template reference (`#s="ngxCalendar"`, or `#s` on the element
 ```ts
 headerToolbar = { left: 'prev,next today', center: 'title', right: 'month,week,day,year,agenda,timelineWeek' };
 ```
+
+### Import paths
+
+| Path | Contains |
+| --- | --- |
+| `ngx-calendar-kit` | All components, views, types and helper functions |
+| `ngx-calendar-kit/views/all` | `provideSchedulerViews()` |
+| `ngx-calendar-kit/views/month`, `week`, `day`, `year`, `agenda`, `timeline` | The provider and view definitions for one view type |
+| `ngx-calendar-kit/context` | `injectSchedulerContext()`, `provideSchedulerView()` and the parts for custom views |
+| `ngx-calendar-kit/module` | `SchedulerKitModule` for NgModule apps |
+| `ngx-calendar-kit/styles` | The Sass `theme()` mixin and tokens |
+
+### Components and directives
+
+`CALENDAR_IMPORTS` includes everything in this table except the last two rows.
+
+| Selector | Class | Purpose |
+| --- | --- | --- |
+| `<ngx-calendar>` | `NgxCalendar` | The calendar |
+| `<ngx-calendar-toolbar>` | `NgxCalendarToolbar` | The toolbar. `switcher` is `'select'` (default) or `'buttons'` |
+| `<ngx-calendar-body>` | `NgxCalendarBody` | The active view |
+| `ng-template[ngxCalendarEvent]` | `NgxCalendarEventTemplate` | Custom event content |
+| `ng-template[ngxCalendarDayHeader]` | `NgxCalendarDayHeaderTemplate` | Custom day headers |
+| `ng-template[ngxCalendarAgendaDateHeader]` | `NgxCalendarAgendaDateHeaderTemplate` | Custom agenda date headers |
+| `<ngx-calendar-event-content>` | `NgxCalendarEventContent` | Default event content, for custom views. Inputs: `occ`, `compact`, `showTime` |
+| `[ngxCalendarEventPopover]` | `NgxCalendarEventPopoverTrigger` | Adds the event popover to an element in a custom view |
+
+## Helper functions
+
+The functions the calendar uses itself are exported from `ngx-calendar-kit`, so you can use them in your own code.
+
+**Dates.** These use local time and return a new `Date` without changing the one you pass in.
+
+| Function | Returns |
+| --- | --- |
+| `toDate(value)` | A `Date`, or `null` if the value is empty or invalid. `YYYY-MM-DD` is read as local midnight |
+| `addMinutes(date, n)` | The date `n` minutes later. Use a negative `n` to go back, here and below |
+| `addDays(date, n)` | The date `n` days later at the same clock time, even across daylight saving changes |
+| `addMonths(date, n)`, `addYears(date, n)` | The date `n` months or years later. Jan 31 plus one month gives the last day of February |
+| `startOfDay(date)`, `startOfMonth(date)`, `startOfYear(date)` | Midnight at the start of that period |
+| `startOfWeek(date, weekStartsOn)` | Midnight on the first day of the week. `0` is Sunday, `1` is Monday |
+| `isSameDay(a, b)` | `true` if both fall on the same calendar day |
+| `diffDays(a, b)` | Calendar days from `a` to `b`; negative if `b` is earlier |
+| `isoWeek(date)` | ISO week number |
+| `weekNumber(date, numbering, firstDayOfWeek)` | Week number using `'iso'`, `'us'` or `'auto'` |
+
+**Events and recurrence**
+
+| Function | Returns |
+| --- | --- |
+| `normalizeEvent(event)` | The event with parsed dates and defaults filled in, or `null` if the start is invalid or the end is before the start |
+| `normalizeEvents(events)` | The same for a list, leaving out invalid events |
+| `parseRRule(text)` | A `RecurrenceRule` object, or `null` if `FREQ` is missing or not supported |
+| `expandOccurrences(normalizedEvents, range)` | Every occurrence that overlaps `{ start, end }`, sorted by start |
+| `publicEvent(occurrence)` | What the outputs send: your original event, or an `ExpandedEvent` for one occurrence of a series |
+| `toExpandedEvent(occurrence)` | Always an `ExpandedEvent` |
+
+**Layout, for custom views**
+
+| Function | Returns |
+| --- | --- |
+| `layoutDayColumn(occurrences, day, startHour, endHour)` | `TimedSegment[]`: `top`, `height`, `left` and `width` as percentages, with overlapping events side by side |
+| `layoutSpans(occurrences, firstDay, days)` | `SpanSegment[]`: `startCol`, `span` and `lane` for all-day and multi-day bars |
+
+For example, to list every occurrence in a week:
+
+```ts
+import { addDays, expandOccurrences, normalizeEvents, startOfWeek, SchedulerEvent } from 'ngx-calendar-kit';
+
+const events: SchedulerEvent[] = [
+  { id: 1, title: 'Standup', start: '2026-11-02T09:30:00', duration: 15, rrule: 'FREQ=WEEKLY;BYDAY=MO,WE,FR' },
+];
+
+const start = startOfWeek(new Date(2026, 10, 11), 1); // Monday, Nov 9
+const week = { start, end: addDays(start, 7) };
+
+const occurrences = expandOccurrences(normalizeEvents(events), week);
+occurrences.map((o) => o.start); // Nov 9, 11 and 13 at 09:30
+```
+
+More examples: [Helper functions](https://github.com/siva-geddada/ng-fullCalender/blob/main/docs/helpers.md)
 
 ## Customizing the layout and templates
 
@@ -402,7 +526,86 @@ headerToolbar = { left: 'prev,next today', center: 'title', right: 'month,week,d
 </ngx-calendar>
 ```
 
-**Your own toolbar or view:** place any component inside `<ngx-calendar>` and call `injectSchedulerContext()` from `ngx-calendar-kit/context`. It exposes `view()`, `date()`, `range()`, `title()`, `occurrences()`, `selection()`, `next()`, `prev()`, `today()` and `setView()`. A custom view is a `SchedulerViewDefinition` (`type`, `labelKey`, `component`, `range`, `step`, `title`, plus optional `period` and `data`) registered with `provideSchedulerView()`.
+### Context
+
+`injectSchedulerContext()` (from `ngx-calendar-kit/context`) works in any component placed inside `<ngx-calendar>` and in custom views.
+
+| Member | What it gives you |
+| --- | --- |
+| `view()`, `date()`, `range()`, `title()` | The current view, date, visible range and toolbar title |
+| `occurrences()`, `resources()` | Events in the visible range with repeats expanded, and all resources |
+| `selection()` | The selected range, or `null` |
+| `views()`, `activeView()` | The available view definitions and the active one |
+| `options()`, `text()` | The resolved settings and interface text |
+| `setView(view)`, `setDate(date)` | Change the view or date |
+| `next()`, `prev()`, `today()` | Navigate |
+| `canNavigate(1 \| -1)` | `false` when `minDate` or `maxDate` blocks that direction |
+| `label(key, count?)` | Interface text for a key |
+
+#### A custom toolbar
+
+```ts
+import { Component } from '@angular/core';
+import { injectSchedulerContext } from 'ngx-calendar-kit/context';
+
+@Component({
+  selector: 'app-calendar-toolbar',
+  template: `
+    <button type="button" [disabled]="!calendar.canNavigate(-1)" (click)="calendar.prev()">Back</button>
+    <strong>{{ calendar.title() }}</strong>
+    <button type="button" [disabled]="!calendar.canNavigate(1)" (click)="calendar.next()">Forward</button>
+    <span>{{ calendar.occurrences().length }} events</span>
+  `,
+})
+export class CalendarToolbar {
+  protected readonly calendar = injectSchedulerContext();
+}
+```
+
+Add `<ngx-calendar-body />` yourself when you replace the toolbar:
+
+```html
+<ngx-calendar [events]="events()">
+  <app-calendar-toolbar />
+  <ngx-calendar-body />
+</ngx-calendar>
+```
+
+#### A custom view
+
+```ts
+import { Component } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { addDays, startOfDay } from 'ngx-calendar-kit';
+import { SchedulerViewDefinition, injectSchedulerContext, provideSchedulerView } from 'ngx-calendar-kit/context';
+
+@Component({
+  selector: 'app-three-day-list',
+  imports: [DatePipe],
+  template: `
+    @for (o of calendar.occurrences(); track o.key) {
+      <p>{{ o.start | date: 'EEE HH:mm' }} {{ o.event.title }}</p>
+    }
+  `,
+})
+export class ThreeDayList {
+  protected readonly calendar = injectSchedulerContext();
+}
+
+const THREE_DAYS: SchedulerViewDefinition = {
+  type: 'threeDays',
+  labelKey: 'threeDays',
+  component: ThreeDayList,
+  range: (date) => ({ start: startOfDay(date), end: addDays(startOfDay(date), 3) }),
+  step: (date, direction) => addDays(date, 3 * direction),
+  title: (range, _date, options) => range.start.toLocaleDateString(options.locale),
+};
+
+// Add this to your app's providers
+export const threeDaysProvider = provideSchedulerView(THREE_DAYS);
+```
+
+To show it, set `view="threeDays"`. To offer it in the toolbar, add `threeDays` to both `views` and `headerToolbar`, and set its label with `[text]="{ threeDays: '3 days' }"`.
 
 ## Theming
 
@@ -439,6 +642,7 @@ ngx-calendar {
 
 `theme="dark"` uses the dark palette; `theme="auto"` follows `prefers-color-scheme`.
 
+![Dark theme](https://raw.githubusercontent.com/siva-geddada/ng-fullCalender/main/docs/images/month-dark.png)
 
 ## Localization
 
@@ -498,6 +702,7 @@ The API reference this follows also has these features, which aren't implemented
 │   ├── src/styles/                   # SCSS tokens, themes and per-view styles
 │   └── views/*, context/, module/    # secondary entry points
 ├── src/                              # demo app
+└── docs/images/                      # screenshots used in this README
 ```
 
 | Task | Command |
@@ -509,7 +714,9 @@ The API reference this follows also has these features, which aren't implemented
 
 A one-off `ng build` wipes `dist/` and breaks a running `ng serve`. Use `--watch`, or restart the dev server after a build.
 
-**Publishing:** run `npx ng build ngx-calendar-kit`, then `cd dist/ngx-calendar-kit`, `npm pack --dry-run`, `npm login` and `npm publish --access public`.
+**Publishing:** raise `version` in `projects/ngx-calendar-kit/package.json`, run `npx ng build ngx-calendar-kit`, then `npm login` and `npm publish ./dist/ngx-calendar-kit --access public`. npm asks for two-factor confirmation. A version number can only be used once.
+
+**Source and issues:** [GitHub repository](https://github.com/siva-geddada/ng-fullCalender) · [Report an issue](https://github.com/siva-geddada/ng-fullCalender/issues)
 
 ## License
 

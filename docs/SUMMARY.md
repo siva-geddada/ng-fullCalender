@@ -23,6 +23,7 @@
 ## Reference
 
 * [API reference](api-reference.md)
+* [Helper functions](helpers.md)
 * [Not supported yet](not-supported.md)
 
 ## Project
